@@ -1,15 +1,23 @@
 <?php
-$host = "sql308.infinityfree.com";
-$user = "if0_39111338";
-$password = "Da763122865";
-$database = "if0_39111338_if0_39111338_otel";
+// Hatalar ziyaretçiye gösterilmez
+ini_set('display_errors', 0);
+error_reporting(E_ALL);
+mysqli_report(MYSQLI_REPORT_OFF);
+
+// Veritabanı bilgileri ayar.php dosyasında durur (GitHub'a yüklenmez).
+// Örnek için: ayar.ornek.php
+if (!file_exists(__DIR__ . '/ayar.php')) {
+    die("ayar.php dosyası bulunamadı.");
+}
+require __DIR__ . '/ayar.php';
 
 $conn = mysqli_connect($host, $user, $password, $database);
 
 if (!$conn) {
-    die("Veritabanına bağlanılamadı: " . mysqli_connect_error());
+    die("Veritabanına bağlanılamadı. Lütfen ayar.php dosyasındaki bilgileri kontrol edin.");
 }
 
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
-?>
+mysqli_set_charset($conn, 'utf8mb4');
+
+// login.php gibi sayfalar kendi $password değişkenini kullanır
+unset($host, $user, $password, $database);

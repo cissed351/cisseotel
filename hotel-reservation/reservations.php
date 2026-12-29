@@ -53,11 +53,13 @@ if (isset($_GET['room_type_id'])) {
         $check_in = mysqli_real_escape_string($conn, $_POST['check_in']);
         $check_out = mysqli_real_escape_string($conn, $_POST['check_out']);
 
-        // 💡 calculate_nights() fonksiyonu ile gece sayısı hesaplanıyor ve tabloya ekleniyor
+        // Gece sayısı DATEDIFF ile hesaplanıyor (ücretsiz sunucuda FUNCTION desteklenmiyor)
         $sql = "INSERT INTO reservations (user_id, room_id, check_in, check_out, status, nights)
-                VALUES ('$user_id', '$room_id', '$check_in', '$check_out', 'pending', calculate_nights('$check_in', '$check_out'))";
+                VALUES ('$user_id', '$room_id', '$check_in', '$check_out', 'pending', DATEDIFF('$check_out', '$check_in'))";
 
         if (mysqli_query($conn, $sql)) {
+            // Log kaydı (TRIGGER yerine)
+            mysqli_query($conn, "INSERT INTO reservation_logs (user_id, room_id, status) VALUES ('$user_id', '$room_id', 'pending')");
             echo '<!DOCTYPE html>
             <html lang="tr">
             <head>

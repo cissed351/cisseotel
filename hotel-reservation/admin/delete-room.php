@@ -1,5 +1,6 @@
 <?php
-include '../db.php'; 
+include '../db.php';
+include 'login-control.php';
 
 if (isset($_GET['id'])) {
     $roomId = intval($_GET['id']);
