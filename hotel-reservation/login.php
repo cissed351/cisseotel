@@ -1,7 +1,4 @@
-
 <?php
-ini_set('display_errors', 1);
-error_reporting(E_ALL); //hatayı yazması için
 session_start();
 include 'db.php';
 
@@ -11,8 +8,10 @@ if (isset($_POST['login'])) {
     $email = trim($_POST['email']);
     $password = $_POST['password'];
 
-    $sql = "SELECT * FROM users WHERE email = '$email'";
-    $result = mysqli_query($conn, $sql);
+    $stmt = $conn->prepare("SELECT * FROM users WHERE email = ?");
+    $stmt->bind_param("s", $email);
+    $stmt->execute();
+    $result = $stmt->get_result();
 
     if (mysqli_num_rows($result) === 1) {
         $user = mysqli_fetch_assoc($result);

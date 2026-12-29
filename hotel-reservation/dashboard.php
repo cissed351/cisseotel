@@ -10,8 +10,13 @@ if (!isset($_SESSION['user_id'])) {
 $user_id = $_SESSION['user_id'];
 $kullanici_adi = $_SESSION['fullname'] ?? 'Ziyaretçi';
 
-// 📌 Stored Procedure kullanılarak kullanıcının rezervasyonları alınıyor
-$stmt = $conn->prepare("CALL get_user_reservations(?)");
+// Kullanıcının rezervasyonları alınıyor (ücretsiz sunucuda PROCEDURE desteklenmediği için normal sorgu)
+$stmt = $conn->prepare("SELECT rt.name AS room_type, r.check_in, r.check_out, r.status
+                        FROM reservations r
+                        JOIN rooms rm ON r.room_id = rm.id
+                        JOIN room_types rt ON rm.room_type_id = rt.id
+                        WHERE r.user_id = ?
+                        ORDER BY r.check_in DESC");
 $stmt->bind_param("i", $user_id);
 $stmt->execute();
 $reservations_result = $stmt->get_result();
